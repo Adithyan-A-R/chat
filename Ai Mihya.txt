@@ -1,0 +1,341 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+#root{font-family:'DM Sans',sans-serif;max-width:480px;margin:1rem auto;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;display:flex;flex-direction:column;height:640px;}
+.hdr{background:#0F4C81;padding:13px 16px;display:flex;align-items:center;gap:11px;flex-shrink:0;}
+.av{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;font-weight:500;flex-shrink:0;}
+.ht h2{font-size:14px;font-weight:500;color:#fff;}
+.ht p{font-size:10.5px;color:rgba(255,255,255,0.65);margin-top:1px;display:flex;align-items:center;gap:4px;}
+.dot{width:6px;height:6px;border-radius:50%;background:#5CDB95;flex-shrink:0;}
+.rst{margin-left:auto;background:none;border:none;color:rgba(255,255,255,0.6);font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--color-background-tertiary);}
+.msgs::-webkit-scrollbar{width:3px;}
+.msgs::-webkit-scrollbar-thumb{background:var(--color-border-secondary);border-radius:3px;}
+.mrow{display:flex;flex-direction:column;}
+.mrow.bot{align-items:flex-start;}
+.mrow.usr{align-items:flex-end;}
+.mlbl{font-size:10px;color:var(--color-text-tertiary);margin-bottom:2px;padding:0 2px;}
+.bub{max-width:88%;padding:10px 14px;border-radius:16px;font-size:13.5px;line-height:1.65;font-style:italic;}
+.bub.bot{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);border-bottom-left-radius:3px;font-style:normal;}
+.bub.usr{background:#0F4C81;color:#fff;border-bottom-right-radius:3px;font-style:normal;}
+.bub.speaking{border-color:#0F4C81;border-width:1.5px;}
+.play-row{display:flex;align-items:center;gap:6px;margin-top:5px;}
+.pbtn{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);font-size:11px;color:var(--color-text-secondary);cursor:pointer;font-family:'DM Sans',sans-serif;}
+.pbtn:hover{border-color:#0F4C81;color:#0F4C81;}
+.wave{display:inline-flex;align-items:center;gap:2px;height:12px;}
+.wb{width:2.5px;border-radius:2px;background:#0F4C81;animation:wv .7s ease-in-out infinite;}
+.wb:nth-child(1){height:4px;animation-delay:0s;}
+.wb:nth-child(2){height:8px;animation-delay:.1s;}
+.wb:nth-child(3){height:11px;animation-delay:.2s;}
+.wb:nth-child(4){height:8px;animation-delay:.3s;}
+.wb:nth-child(5){height:4px;animation-delay:.4s;}
+@keyframes wv{0%,100%{transform:scaleY(.4);}50%{transform:scaleY(1);}}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px;width:100%;}
+.qbtn{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:9px;padding:7px 9px;font-size:11.5px;font-family:'DM Sans',sans-serif;color:var(--color-text-primary);cursor:pointer;text-align:left;display:flex;align-items:center;gap:5px;}
+.qbtn:hover{background:#E8F0F8;color:#0F4C81;border-color:#0F4C81;}
+.typ{display:flex;align-items:center;gap:4px;padding:9px 13px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:16px;border-bottom-left-radius:3px;}
+.td{width:5px;height:5px;border-radius:50%;background:#0F4C81;animation:bk 1.2s infinite;}
+.td:nth-child(2){animation-delay:.2s;}.td:nth-child(3){animation-delay:.4s;}
+@keyframes bk{0%,60%,100%{transform:translateY(0);opacity:.4;}30%{transform:translateY(-4px);opacity:1;}}
+.inp-area{padding:10px 13px;border-top:0.5px solid var(--color-border-tertiary);display:flex;gap:7px;align-items:center;background:var(--color-background-primary);flex-shrink:0;}
+.inp-area input{flex:1;border:0.5px solid var(--color-border-secondary);border-radius:20px;padding:8px 15px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--color-text-primary);background:var(--color-background-secondary);outline:none;}
+.inp-area input:focus{border-color:#0F4C81;}
+.mic-btn{width:36px;height:36px;border-radius:50%;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mic-btn.on{background:#0F4C81;border-color:#0F4C81;}
+.mic-btn.on svg{stroke:#fff;}
+.mic-btn svg{stroke:var(--color-text-secondary);}
+.mic-pulse{animation:pulse 1s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+.snd-btn{width:36px;height:36px;border-radius:50%;background:#0F4C81;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.snd-btn:hover{background:#0a3966;}
+.mic-hint{font-size:10.5px;color:var(--color-text-tertiary);text-align:center;padding:3px 0 5px;flex-shrink:0;background:var(--color-background-primary);}
+.ft{text-align:center;font-size:10px;color:var(--color-text-tertiary);padding:4px;border-top:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);flex-shrink:0;}
+</style>
+
+
+<div id="root">
+  <div class="hdr">
+    <div class="av">M</div>
+    <div class="ht">
+      <h2>MIHYA AI Assistant</h2>
+      <p><span class="dot"></span>Voice assistant — speak naturally</p>
+    </div>
+    <button class="rst" onclick="restartChat()">↺ Restart</button>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <div class="mic-hint" id="mhint">Tap the mic and speak, or type below</div>
+  <div class="inp-area">
+    <input type="text" id="inp" placeholder="Ask me anything…" onkeydown="if(event.key==='Enter')send()"/>
+    <button class="mic-btn" id="micBtn" onclick="toggleMic()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+        <line x1="12" y1="19" x2="12" y2="23"/>
+        <line x1="8" y1="23" x2="16" y2="23"/>
+      </svg>
+    </button>
+    <button class="snd-btn" onclick="send()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"/>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </div>
+  <div class="ft">MIHYA AI · Voice Assistant · 24/7</div>
+</div>
+
+<script>
+const VOICE_KB = {
+  career: {
+    k:["career","job","employability","internship","placement","work","launchpad"],
+    a:"Sure! At MIHYA, we have a really strong Career Launchpad program that connects you directly with industries. You also get hands-on internship experience, plus our employability training sharpens the skills employers actually look for. And if you're a young person looking to grow, our RISE UP program is perfect for you. Want me to help you get started?"
+  },
+  wellness: {
+    k:["wellness","mental health","student care","stress","wellbeing","counselor","anxiety"],
+    a:"We really care about your overall wellbeing at MIHYA. Our Student Care Centre is a safe and supportive space where you can access wellness sessions, emotional support, and mental health guidance. You don't have to go through it alone. Would you like to speak with one of our counselors?"
+  },
+  abroad: {
+    k:["abroad","study abroad","language","ielts","international","foreign","overseas"],
+    a:"Oh, studying abroad is such an exciting step! MIHYA can guide you through the whole journey — from choosing the right country and university to preparing for your IELTS exam. We have dedicated language training too. So which country are you thinking about? I can point you in the right direction."
+  },
+  school: {
+    k:["school","teacher","training","management","consultancy","institution","staff"],
+    a:"MIHYA works closely with schools and institutions too. We offer teacher grooming programs, performance assessments, and even recruitment consultancy to help schools build strong teams. If you represent an institution, I'd love to connect you with our team. Shall I arrange that?"
+  },
+  healthcare: {
+    k:["healthcare","nursing","medical","exam","coaching","license","prometric","dha","haad"],
+    a:"Healthcare licensing exams can be tough, but MIHYA's coaching makes them a lot more manageable. We prepare students for licensing exams and competitive tests with focused, structured coaching. Would you like to know about our upcoming batches? I can get you all the details."
+  },
+  riseup: {
+    k:["rise up","youth","empowerment","initiative","rise","leadership"],
+    a:"RISE UP is honestly one of our most exciting programs. It's built for young people who want to lead, grow, and stand out. You develop real leadership skills, resilience, and industry-ready soft skills — all with actual exposure to the professional world. It's a game changer. Want to know how to join?"
+  },
+  contact: {
+    k:["location","address","contact","phone","where","visit","find","ernakulam","office"],
+    a:"You can visit us at our office in HAG Arcade, Mariyappadi, on the Aluva Paravoor Road in Ernakulam, Kerala. You can also check out our website at mihyaventures dot com, or just give us a call at 88485 95043. We'd love to meet you in person!"
+  },
+  join: {
+    k:["join","register","apply","admission","enroll","sign up","get started"],
+    a:"That's wonderful to hear! Getting started with MIHYA is really simple. Just share your name and phone number, and our team will personally reach out to guide you through everything. You're making a great choice!"
+  },
+  greet: {
+    k:["hi","hello","hey","good morning","good evening","good afternoon","how are you","what can you do","who are you"],
+    a:"Hey there! Welcome to MIHYA Ventures. I'm your personal AI assistant, and I'm here to help you find the right program — whether it's career support, studying abroad, student wellness, or something else entirely. Just tell me what's on your mind and I'll take it from there!"
+  },
+  thanks: {
+    k:["thank","thanks","thank you","great","awesome","perfect","nice","helpful"],
+    a:"You're so welcome! It's genuinely my pleasure to help. If you have any more questions or want to explore any of our programs further, I'm right here for you. MIHYA is always just a message away!"
+  }
+};
+
+const OPTS=[
+  {icon:"🚀",label:"Career & Jobs",q:"Tell me about career and internship programs"},
+  {icon:"🌍",label:"Study Abroad",q:"I want to study abroad, what do you offer?"},
+  {icon:"🌿",label:"Student Wellness",q:"Tell me about student wellness and mental health support"},
+  {icon:"👨‍🏫",label:"For Schools",q:"What services do you offer for schools and teachers?"},
+  {icon:"🩺",label:"Healthcare Prep",q:"Tell me about healthcare exam coaching"},
+  {icon:"💡",label:"RISE UP",q:"What is the RISE UP Youth Empowerment Initiative?"}
+];
+
+const SYS=`You are MIHYA AI, a warm and friendly voice assistant for MIHYA Ventures in Ernakulam, Kerala.
+
+MIHYA's programs: Career Launchpad, Internship Programs, Employability Training, RISE UP Youth Empowerment Initiative, Study Abroad guidance, IELTS and Language Training, Student Care Centre (wellness, counseling, mental health), Teacher Grooming, Performance Assessment, Recruitment Consultancy, Healthcare Licensing prep, Competitive exam coaching.
+
+Contact: HAG Arcade, Mariyappadi, Aluva Paravoor Road, Ernakulam, Kerala | mihyaventures.com | 88485 95043
+
+YOUR VOICE STYLE — this is critical:
+- Speak exactly like a friendly, warm human assistant — like Google Assistant or Siri
+- Use natural conversational phrases: "Sure!", "Absolutely!", "Great question!", "Of course!", "Oh, that's exciting!"
+- NO bullet points. NO numbered lists. NO dashes. NO asterisks. NO markdown of any kind.
+- Write in smooth, flowing, natural sentences only — as if you are speaking out loud
+- Use contractions: "you're", "we've", "it's", "that's", "I'll"
+- Show genuine enthusiasm and warmth
+- Keep it under 70 words — short and natural like a real voice reply
+- End with a soft follow-up question to keep the conversation going
+- If outside scope, warmly redirect to the contact number 88485 95043`;
+
+let history=[];
+let busy=false;
+let recog=null;
+let listening=false;
+let speakingEl=null;
+
+function getLocal(txt){
+  const low=txt.toLowerCase();
+  for(const [,v] of Object.entries(VOICE_KB)){
+    if(v.k.some(k=>low.includes(k))) return v.a;
+  }
+  return null;
+}
+
+function scroll(){ const a=document.getElementById('msgs'); a.scrollTop=a.scrollHeight; }
+
+function setHint(txt){ document.getElementById('mhint').textContent=txt; }
+
+function speakOut(text, bubble){
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  if(speakingEl) speakingEl.classList.remove('speaking');
+  const spokenText=text.replace(/MIHYA/gi,'Meeyah');
+  const utt=new SpeechSynthesisUtterance(spokenText);
+  utt.rate=0.91; utt.pitch=1.08; utt.volume=1;
+  const voices=window.speechSynthesis.getVoices();
+  const preferred=['Samantha','Karen','Moira','Google UK English Female','Microsoft Zira','Google US English'];
+  let chosen=null;
+  for(const name of preferred){ chosen=voices.find(v=>v.name.includes(name)); if(chosen) break; }
+  if(!chosen) chosen=voices.find(v=>v.lang.startsWith('en')&&v.name.toLowerCase().includes('female'));
+  if(!chosen) chosen=voices.find(v=>v.lang.startsWith('en'));
+  if(chosen) utt.voice=chosen;
+  utt.onstart=()=>{ if(bubble){bubble.classList.add('speaking');speakingEl=bubble;} };
+  utt.onend=()=>{ if(bubble) bubble.classList.remove('speaking'); speakingEl=null; };
+  window.speechSynthesis.speak(utt);
+}
+
+function stopSpeak(){ window.speechSynthesis.cancel(); if(speakingEl){speakingEl.classList.remove('speaking');speakingEl=null;} }
+
+function addBubble(role, text, autoSpeak){
+  const area=document.getElementById('msgs');
+  const row=document.createElement('div');
+  row.className='mrow '+role;
+  const lbl=document.createElement('div');
+  lbl.className='mlbl';
+  lbl.textContent=role==='usr'?'You':'MIHYA AI';
+  const bub=document.createElement('div');
+  bub.className='bub '+role;
+  bub.textContent=text;
+  row.appendChild(lbl);
+  row.appendChild(bub);
+  if(role==='bot'){
+    const pr=document.createElement('div');
+    pr.className='play-row';
+    const pb=document.createElement('button');
+    pb.className='pbtn';
+    pb.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Replay';
+    let playing=false;
+    pb.onclick=()=>{
+      if(playing){ stopSpeak(); pb.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Replay'; playing=false; return; }
+      playing=true;
+      pb.innerHTML='<div class="wave"><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div></div> Stop';
+      speakOut(text,bub);
+      const utt=window.speechSynthesis;
+      const check=setInterval(()=>{ if(!utt.speaking){ clearInterval(check); pb.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Replay'; playing=false; } },500);
+    };
+    pr.appendChild(pb);
+    row.appendChild(pr);
+    if(autoSpeak) speakOut(text,bub);
+  }
+  area.appendChild(row);
+  scroll();
+  return bub;
+}
+
+function showQuicks(){
+  const area=document.getElementById('msgs');
+  const row=document.createElement('div');
+  row.className='mrow bot';
+  const grid=document.createElement('div');
+  grid.className='qgrid';
+  OPTS.forEach(o=>{
+    const btn=document.createElement('button');
+    btn.className='qbtn';
+    btn.innerHTML=`<span style="font-size:13px">${o.icon}</span><span style="font-weight:500">${o.label}</span>`;
+    btn.onclick=()=>{ document.getElementById('inp').value=o.q; send(); };
+    grid.appendChild(btn);
+  });
+  row.appendChild(grid);
+  area.appendChild(row);
+  scroll();
+}
+
+function showTyping(){
+  const area=document.getElementById('msgs');
+  const row=document.createElement('div');
+  row.className='mrow bot'; row.id='typrow';
+  const lbl=document.createElement('div'); lbl.className='mlbl'; lbl.textContent='MIHYA AI';
+  const t=document.createElement('div'); t.className='typ';
+  t.innerHTML='<div class="td"></div><div class="td"></div><div class="td"></div>';
+  row.appendChild(lbl); row.appendChild(t);
+  area.appendChild(row); scroll();
+}
+
+function removeTyping(){ const e=document.getElementById('typrow'); if(e) e.remove(); }
+
+async function callAI(){
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYS,messages:history})
+    });
+    if(!r.ok) throw new Error();
+    const d=await r.json();
+    return d.content?.map(b=>b.text||'').join('')||null;
+  }catch(e){ return null; }
+}
+
+async function send(){
+  if(busy) return;
+  stopSpeak();
+  const inp=document.getElementById('inp');
+  const txt=inp.value.trim();
+  if(!txt) return;
+  inp.value=''; busy=true;
+  addBubble('usr',txt,false);
+  history.push({role:'user',content:txt});
+  showTyping();
+  setHint('Thinking…');
+  const local=getLocal(txt);
+  let reply;
+  if(local){
+    await new Promise(r=>setTimeout(r,600));
+    reply=local;
+  } else {
+    reply=await callAI();
+    if(!reply) reply="I'm sorry, I couldn't connect right now. But you can always reach us at 88485 95043 or visit mihyaventures dot com — our team is always happy to help!";
+  }
+  removeTyping();
+  history.push({role:'assistant',content:reply});
+  addBubble('bot',reply,true);
+  setHint('Tap mic to speak, or type below');
+  busy=false;
+}
+
+function toggleMic(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ setHint('Speech not supported — please use Chrome'); return; }
+  const btn=document.getElementById('micBtn');
+  if(listening){ recog.stop(); return; }
+  stopSpeak();
+  recog=new SR();
+  recog.lang='en-IN';
+  recog.interimResults=false;
+  recog.maxAlternatives=1;
+  recog.onstart=()=>{ listening=true; btn.classList.add('on','mic-pulse'); setHint('Listening… speak now'); };
+  recog.onresult=(e)=>{
+    const t=e.results[0][0].transcript;
+    document.getElementById('inp').value=t;
+    setHint('Got it! Sending…');
+    send();
+  };
+  recog.onerror=(e)=>{ listening=false; btn.classList.remove('on','mic-pulse'); setHint('Mic error — try again'); };
+  recog.onend=()=>{ listening=false; btn.classList.remove('on','mic-pulse'); };
+  recog.start();
+}
+
+function restartChat(){
+  stopSpeak();
+  history=[];
+  document.getElementById('msgs').innerHTML='';
+  initChat();
+}
+
+function initChat(){
+  const w="Hey there! Welcome to MIHYA Ventures. I'm your personal AI assistant, and I'm really happy you're here. Whether it's career support, studying abroad, student wellness, or any of our other programs — I've got you covered. What would you like to know today?";
+  addBubble('bot',w,true);
+  showQuicks();
+  setHint('Tap mic to speak, or type below');
+}
+
+if(window.speechSynthesis){ window.speechSynthesis.onvoiceschanged=()=>{}; }
+initChat();
+</script>
